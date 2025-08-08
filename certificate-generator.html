@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Useless Certificate Generator</title>
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: flex;
+            gap: 40px;
+            padding: 40px;
+            align-items: flex-start;
+        }
+
+        .upload-section {
+            flex: 1;
+            max-width: 400px;
+        }
+
+        .certificate-section {
+            flex: 2;
+        }
+
+        /* Upload Section Styles */
+        .upload-box {
+            border: 3px dashed #4ecdc4;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            background: #f8f9fa;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .upload-box:hover {
+            border-color: #ff6b6b;
+            background: #e3f2fd;
+        }
+
+        .upload-box.dragover {
+            border-color: #ff6b6b;
+            background: #fff3e0;
+            transform: scale(1.02);
+        }
+
+        .upload-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: #4ecdc4;
+        }
+
+        .upload-text {
+            font-size: 1.2rem;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .upload-btn {
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .upload-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Photo Preview */
+        .photo-preview {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .preview-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #4ecdc4;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .participant-name {
+            margin-top: 20px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* Name Input */
+        .name-input {
+            margin-top: 20px;
+        }
+
+        .name-input input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        .name-input input:focus {
+            outline: none;
+            border-color: #4ecdc4;
+        }
+
+        .rank-input {
+            margin-top: 15px;
+        }
+
+        .rank-input select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-family: inherit;
+            background: white;
+        }
+
+        /* Certificate Styles */
+        .certificate {
+            background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+            border: 10px solid #333;
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+            min-height: 600px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .certificate::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            border: 3px solid #ffd700;
+            border-radius: 10px;
+            pointer-events: none;
+        }
+
+        .certificate-title {
+            text-align: center;
+            font-size: 4rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .certificate-subtitle {
+            text-align: center;
+            font-size: 1.5rem;
+            color: #666;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .certificate-body {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .awarded-to {
+            font-size: 1.8rem;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .certificate-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #ffd700;
+            margin: 20px auto;
+            display: block;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .participant-name-cert {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #333;
+            margin: 30px 0;
+            text-decoration: underline;
+            text-decoration-color: #4ecdc4;
+        }
+
+        .achievement-text {
+            font-size: 1.3rem;
+            color: #333;
+            line-height: 1.6;
+            margin: 30px 0;
+        }
+
+        .rank-display {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #ff6b6b;
+            margin: 20px 0;
+        }
+
+        .certificate-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 2px solid #e9ecef;
+        }
+
+        .date {
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        .signature-line {
+            border-bottom: 2px solid #333;
+            width: 200px;
+            padding-bottom: 5px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* Action Buttons */
+        .actions {
+            text-align: center;
+            margin-top: 30px;
+            padding: 30px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(45deg, #6c757d, #495057);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+                padding: 20px;
+            }
+
+            .certificate-title {
+                font-size: 2.5rem;
+            }
+
+            .participant-name-cert {
+                font-size: 2rem;
+            }
+
+            .certificate {
+                padding: 20px;
+            }
+
+            .btn {
+                display: block;
+                margin: 10px auto;
+            }
+        }
+
+        /* Hidden class for certificate generation */
+        .hidden {
+            display: none;
+        }
+
+        /* Success message */
+        .success-message {
+            background: #4CAF50;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏆 Top Useless Certificate Generator 🏆</h1>
+            <p>Create your personalized certificate of achievement in uselessness!</p>
+        </div>
+
+        <div class="main-content">
+            <!-- Upload Section -->
+            <div class="upload-section">
+                <div class="upload-box" id="uploadBox">
+                    <div class="upload-icon">📸</div>
+                    <div class="upload-text">Click to upload your photo or drag & drop</div>
+                    <button class="upload-btn" onclick="document.getElementById('fileInput').click()">
+                        Choose Photo
+                    </button>
+                    <input type="file" id="fileInput" class="file-input" accept="image/*">
+                </div>
+
+                <!-- Photo Preview -->
+                <div class="photo-preview" id="photoPreview" style="display: none;">
+                    <img id="previewImage" class="preview-photo" alt="Preview">
+                    <div class="participant-name" id="participantNameDisplay"></div>
+                </div>
+
+                <!-- Input Fields -->
+                <div class="name-input">
+                    <input type="text" id="participantName" placeholder="Enter participant name" maxlength="50">
+                </div>
+
+                <div class="rank-input">
+                    <select id="rankSelect">
+                        <option value="1st">1st Place - Ultimate Sloth</option>
+                        <option value="2nd">2nd Place - Professional Procrastinator</option>
+                        <option value="3rd">3rd Place - Certified Couch Potato</option>
+                        <option value="4th">4th Place - Master of Laziness</option>
+                        <option value="5th">5th Place - Dedicated Daydreamer</option>
+                        <option value="Top 10">Top 10 - Elite Underachiever</option>
+                        <option value="Top 50">Top 50 - Skilled Slacker</option>
+                        <option value="Participant">Participant - Honorary Mention</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Certificate Section -->
+            <div class="certificate-section">
+                <div class="certificate" id="certificate">
+                    <div class="certificate-title">TOP USELESS</div>
+                    <div class="certificate-subtitle">Certificate of Achievement</div>
+                    
+                    <div class="certificate-body">
+                        <div class="awarded-to">This certificate is proudly awarded to</div>
+                        
+                        <img id="certificatePhoto" class="certificate-photo" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDEyMCAxMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiByeD0iNjAiIGZpbGw9IiNmOGY5ZmEiLz4KPHN2ZyB4PSIzMCIgeT0iMzAiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSIjNGVjZGM0Ij4KPHA+dGg+TTEyIDEyYzIuMjEgMCA0LTEuNzkgNC00cy0xLjc5LTQtNC00LTQgMS43OS00IDQgMS43OSA0IDQgNHptMCA2Yy0yLjY3IDAtOCAxLjM0LTggNHYyaDE2di0yYzAtMi42Ni01LjMzLTQtOC00eiIvPgo8L3N2Zz4KPC9zdmc+" alt="Participant Photo">
+                        
+                        <div class="participant-name-cert" id="certificateParticipantName">Your Name Here</div>
+                        
+                        <div class="achievement-text">
+                            For outstanding achievement in the art of uselessness and exceptional dedication to the pursuit of procrastination
+                        </div>
+                        
+                        <div class="rank-display" id="certificateRank">1st Place</div>
+                        
+                        <div class="achievement-text">
+                            This individual has demonstrated remarkable skills in avoiding productivity and has earned their place among the elite masters of doing absolutely nothing
+                        </div>
+                    </div>
+
+                    <div class="certificate-footer">
+                        <div class="date" id="certificateDate"></div>
+                        <div class="signature-line">Chief Sloth Officer</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Message -->
+        <div class="success-message" id="successMessage"></div>
+
+        <!-- Action Buttons -->
+        <div class="actions">
+            <button class="btn" id="generateBtn" onclick="updateCertificate()" disabled>
+                🎨 Update Certificate
+            </button>
+            <button class="btn btn-secondary" id="downloadBtn" onclick="downloadCertificate()" disabled>
+                📥 Download Certificate
+            </button>
+            <button class="btn btn-secondary" id="downloadPdfBtn" onclick="downloadPDF()" disabled>
+                📄 Download as PDF
+            </button>
+        </div>
+    </div>
+
+    <!-- Include html2canvas and jsPDF libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <script>
+        let uploadedImage = null;
+        let participantName = '';
+        let selectedRank = '1st';
+
+        // Initialize date
+        document.getElementById('certificateDate').textContent = new Date().toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+
+        // File upload handling
+        const fileInput = document.getElementById('fileInput');
+        const uploadBox = document.getElementById('uploadBox');
+        const photoPreview = document.getElementById('photoPreview');
+        const previewImage = document.getElementById('previewImage');
+
+        fileInput.addEventListener('change', handleFileSelect);
+
+        // Drag and drop handling
+        uploadBox.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadBox.classList.add('dragover');
+        });
+
+        uploadBox.addEventListener('dragleave', () => {
+            uploadBox.classList.remove('dragover');
+        });
+
+        uploadBox.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadBox.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFile(files[0]);
+            }
+        });
+
+        // Handle file selection
+        function handleFileSelect(e) {
+            const file = e.target.files[0];
+            if (file) {
+                handleFile(file);
+            }
+        }
+
+        // Process uploaded file
+        function handleFile(file) {
+            if (!file.type.startsWith('image/')) {
+                showMessage('Please select a valid image file.', 'error');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                uploadedImage = e.target.result;
+                previewImage.src = uploadedImage;
+                photoPreview.style.display = 'block';
+                
+                // Update certificate photo
+                document.getElementById('certificatePhoto').src = uploadedImage;
+                
+                checkFormCompletion();
+                showMessage('Photo uploaded successfully!', 'success');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Handle name input
+        document.getElementById('participantName').addEventListener('input', function(e) {
+            participantName = e.target.value;
+            document.getElementById('participantNameDisplay').textContent = participantName;
+            document.getElementById('certificateParticipantName').textContent = participantName || 'Your Name Here';
+            checkFormCompletion();
+        });
+
+        // Handle rank selection
+        document.getElementById('rankSelect').addEventListener('change', function(e) {
+            selectedRank = e.target.value;
+            document.getElementById('certificateRank').textContent = selectedRank;
+            checkFormCompletion();
+        });
+
+        // Check if form is complete
+        function checkFormCompletion() {
+            const hasImage = uploadedImage !== null;
+            const hasName = participantName.trim() !== '';
+            
+            const generateBtn = document.getElementById('generateBtn');
+            const downloadBtn = document.getElementById('downloadBtn');
+            const downloadPdfBtn = document.getElementById('downloadPdfBtn');
+            
+            if (hasImage && hasName) {
+                generateBtn.disabled = false;
+                downloadBtn.disabled = false;
+                downloadPdfBtn.disabled = false;
+            } else {
+                generateBtn.disabled = true;
+                downloadBtn.disabled = true;
+                downloadPdfBtn.disabled = true;
+            }
+        }
+
+        // Update certificate
+        function updateCertificate() {
+            if (!uploadedImage || !participantName.trim()) {
+                showMessage('Please upload a photo and enter a name first.', 'error');
+                return;
+            }
+
+            showMessage('Certificate updated successfully!', 'success');
+        }
+
+        // Download certificate as image
+        async function downloadCertificate() {
+            try {
+                const certificate = document.getElementById('certificate');
+                const downloadBtn = document.getElementById('downloadBtn');
+                
+                // Disable button during download
+                downloadBtn.disabled = true;
+                downloadBtn.textContent = '📥 Generating...';
+                
+                // Generate high-quality image
+                const canvas = await html2canvas(certificate, {
+                    scale: 3, // High resolution
+                    backgroundColor: '#ffffff',
+                    useCORS: true,
+                    allowTaint: true,
+                    logging: false,
+                    width: certificate.offsetWidth,
+                    height: certificate.offsetHeight
+                });
+                
+                // Download image
+                const link = document.createElement('a');
+                link.download = `${participantName || 'certificate'}_top_useless_certificate.png`;
+                link.href = canvas.toDataURL('image/png', 1.0);
+                link.click();
+                
+                showMessage('Certificate downloaded successfully!', 'success');
+                
+            } catch (error) {
+                console.error('Error downloading certificate:', error);
+                showMessage('Failed to download certificate. Please try again.', 'error');
+            } finally {
+                // Re-enable button
+                const downloadBtn = document.getElementById('downloadBtn');
+                downloadBtn.disabled = false;
+                downloadBtn.textContent = '📥 Download Certificate';
+            }
+        }
+
+        // Download certificate as PDF
+        async function downloadPDF() {
+            try {
+                const certificate = document.getElementById('certificate');
+                const downloadPdfBtn = document.getElementById('downloadPdfBtn');
+                
+                // Disable button during download
+                downloadPdfBtn.disabled = true;
+                downloadPdfBtn.textContent = '📄 Generating PDF...';
+                
+                // Generate canvas
+                const canvas = await html2canvas(certificate, {
+                    scale: 2,
+                    backgroundColor: '#ffffff',
+                    useCORS: true,
+                    allowTaint: true,
+                    logging: false
+                });
+                
+                // Create PDF
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF({
+                    orientation: 'landscape',
+                    unit: 'mm',
+                    format: 'a4'
+                });
+                
+                const imgData = canvas.toDataURL('image/png');
+                const imgWidth = 297; // A4 landscape width in mm
+                const imgHeight = (canvas.height * imgWidth) / canvas.width;
+                
+                pdf.addImage(imgData, 'PNG', 0, 0, imgWidth, imgHeight);
+                pdf.save(`${participantName || 'certificate'}_top_useless_certificate.pdf`);
+                
+                showMessage('PDF downloaded successfully!', 'success');
+                
+            } catch (error) {
+                console.error('Error downloading PDF:', error);
+                showMessage('Failed to download PDF. Please try again.', 'error');
+            } finally {
+                // Re-enable button
+                const downloadPdfBtn = document.getElementById('downloadPdfBtn');
+                downloadPdfBtn.disabled = false;
+                downloadPdfBtn.textContent = '📄 Download as PDF';
+            }
+        }
+
+        // Show success/error messages
+        function showMessage(message, type = 'success') {
+            const messageDiv = document.getElementById('successMessage');
+            messageDiv.textContent = message;
+            messageDiv.style.backgroundColor = type === 'success' ? '#4CAF50' : '#f44336';
+            messageDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+            }, 3000);
+        }
+
+        // Check for survey data from localStorage
+        function loadSurveyData() {
+            try {
+                const surveyData = localStorage.getItem('surveyData');
+                if (surveyData) {
+                    const data = JSON.parse(surveyData);
+                    console.log('Survey data found:', data);
+                    
+                    // Auto-fill the form with survey data
+                    if (data.username) {
+                        document.getElementById('participantName').value = data.username;
+                        participantName = data.username;
+                        document.getElementById('participantNameDisplay').textContent = data.username;
+                        document.getElementById('certificateParticipantName').textContent = data.username;
+                    }
+                    
+                    // Set rank based on score
+                    if (data.totalStars) {
+                        let rankText = 'Participant';
+                        if (data.totalStars >= 76) rankText = '1st';
+                        else if (data.totalStars >= 66) rankText = '2nd';
+                        else if (data.totalStars >= 46) rankText = '3rd';
+                        else if (data.totalStars >= 26) rankText = '4th';
+                        else if (data.totalStars >= 15) rankText = '5th';
+                        
+                        document.getElementById('rankSelect').value = rankText;
+                        selectedRank = rankText;
+                        document.getElementById('certificateRank').textContent = rankText;
+                    }
+                    
+                    // Load photo if available (as data URL)
+                    if (data.photoURL) {
+                        uploadedImage = data.photoURL;
+                        document.getElementById('previewImage').src = data.photoURL;
+                        document.getElementById('certificatePhoto').src = data.photoURL;
+                        document.getElementById('photoPreview').style.display = 'block';
+                    }
+                    
+                    checkFormCompletion();
+                    showMessage('Survey data loaded successfully! You can now customize and download your certificate.', 'success');
+                    
+                    // Clear the data to prevent it from loading again
+                    localStorage.removeItem('surveyData');
+                }
+            } catch (error) {
+                console.error('Error loading survey data:', error);
+            }
+        }
+
+        // Initialize certificate with default values and load survey data
+        loadSurveyData();
+        updateCertificate();
+    </script>
+</body>
+</html>

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard - How Useless Are You?</title>
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .leaderboard {
+            padding: 30px;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 15px;
+            background: #f8f9fa;
+            transition: all 0.3s ease;
+            border-left: 5px solid transparent;
+        }
+
+        .leaderboard-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .rank {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #333;
+            margin-right: 20px;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .rank-1 {
+            color: #ffd700;
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .rank-2 {
+            color: #c0c0c0;
+        }
+
+        .rank-3 {
+            color: #cd7f32;
+        }
+
+        .user-photo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid #4ecdc4;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8f9fa;
+        }
+
+        .user-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .user-photo .default-avatar {
+            font-size: 1.5rem;
+        }
+
+        .user-info {
+            flex: 1;
+        }
+
+        .username {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .score {
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        .stars-display {
+            font-size: 1.5rem;
+            margin-left: 20px;
+        }
+
+        .back-btn {
+            background: linear-gradient(45deg, #6c757d, #495057);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 20px;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            min-width: 150px;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .leaderboard-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+            
+            .rank {
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+            
+            .stars-display {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+            
+            .stats {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏆 Leaderboard 🏆</h1>
+            <p class="subtitle">Ranked from Most Useless to Least Useless</p>
+        </div>
+        
+        <div class="leaderboard">
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalUsers">0</div>
+                    <div class="stat-label">Total Users</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="avgScore">0</div>
+                    <div class="stat-label">Average Score</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="highestScore">0</div>
+                    <div class="stat-label">Highest Score</div>
+                </div>
+            </div>
+            
+            <div id="leaderboardList">
+                <!-- Leaderboard items will be populated by JavaScript -->
+            </div>
+            
+            <div style="text-align: center;">
+                <button class="back-btn" id="goBackBtn">Back to Survey</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        // Import Firebase configuration with error handling
+        let db, collection, getDocs, query, orderBy;
+        
+        // Try to import Firebase modules
+        try {
+            const firebaseModule = await import('./firebase-config.js');
+            db = firebaseModule.db;
+            collection = firebaseModule.collection;
+            getDocs = firebaseModule.getDocs;
+            query = firebaseModule.query;
+            orderBy = firebaseModule.orderBy;
+            console.log('✅ Firebase modules loaded successfully for leaderboard');
+        } catch (error) {
+            console.warn('⚠️ Firebase modules failed to load for leaderboard, using mock data:', error);
+        }
+        
+        let leaderboardData = [];
+
+        // Fetch leaderboard data from Firebase
+        async function fetchLeaderboardData() {
+            try {
+                // Check if Firebase is available
+                if (!db || !collection || !getDocs || !query || !orderBy) {
+                    throw new Error('Firebase not available');
+                }
+                
+                const usersQuery = query(collection(db, 'users'), orderBy('totalStars', 'desc'));
+                const usersSnapshot = await getDocs(usersQuery);
+                
+                leaderboardData = usersSnapshot.docs.map(doc => {
+                    const data = doc.data();
+                    return {
+                        username: data.username,
+                        score: data.totalStars,
+                        photoURL: data.photoURL || '',
+                        stars: '⭐'.repeat(data.totalStars)
+                    };
+                });
+                
+                calculateStats();
+                displayLeaderboard();
+                
+            } catch (error) {
+                console.error('Error fetching leaderboard data:', error);
+                // Fallback to mock data if Firebase fails
+                leaderboardData = [
+                    { username: "LazyLad", score: 82, stars: "⭐⭐⭐⭐⭐", photoURL: "" },
+                    { username: "ChillBill", score: 78, stars: "⭐⭐⭐⭐⭐", photoURL: "" },
+                    { username: "CouchMaster", score: 75, stars: "⭐⭐⭐⭐⭐", photoURL: "" },
+                    { username: "ProcrastinatorPro", score: 71, stars: "⭐⭐⭐⭐⭐", photoURL: "" },
+                    { username: "SlothQueen", score: 68, stars: "⭐⭐⭐⭐", photoURL: "" },
+                    { username: "NetflixBinger", score: 65, stars: "⭐⭐⭐⭐", photoURL: "" },
+                    { username: "MaybeTomorrow", score: 62, stars: "⭐⭐⭐⭐", photoURL: "" },
+                    { username: "LazyBones", score: 58, stars: "⭐⭐⭐⭐", photoURL: "" },
+                    { username: "CouchPotato", score: 55, stars: "⭐⭐⭐⭐", photoURL: "" },
+                    { username: "SlightlyLazy", score: 52, stars: "⭐⭐⭐⭐", photoURL: "" },
+                    { username: "SometimesProductive", score: 48, stars: "⭐⭐⭐", photoURL: "" },
+                    { username: "ModerateWorker", score: 45, stars: "⭐⭐⭐", photoURL: "" },
+                    { username: "DecentHuman", score: 42, stars: "⭐⭐⭐", photoURL: "" },
+                    { username: "WorkaholicWale", score: 18, stars: "⭐", photoURL: "" },
+                    { username: "ProductivityGuru", score: 15, stars: "⭐", photoURL: "" }
+                ];
+                calculateStats();
+                displayLeaderboard();
+            }
+        }
+
+        // Calculate statistics
+        function calculateStats() {
+            const totalUsers = leaderboardData.length;
+            const totalScore = leaderboardData.reduce((sum, user) => sum + user.score, 0);
+            const avgScore = Math.round(totalScore / totalUsers);
+            const highestScore = Math.max(...leaderboardData.map(user => user.score));
+            
+            document.getElementById('totalUsers').textContent = totalUsers;
+            document.getElementById('avgScore').textContent = avgScore;
+            document.getElementById('highestScore').textContent = highestScore;
+        }
+
+        // Display leaderboard
+        function displayLeaderboard() {
+            const leaderboardList = document.getElementById('leaderboardList');
+            leaderboardList.innerHTML = ''; // Clear existing content
+            
+            leaderboardData.forEach((user, index) => {
+                const item = document.createElement('div');
+                item.className = 'leaderboard-item';
+                
+                const rankClass = index === 0 ? 'rank-1' : index === 1 ? 'rank-2' : index === 2 ? 'rank-3' : '';
+                
+                // Create user photo element
+                const userPhoto = user.photoURL ? 
+                    `<img src="${user.photoURL}" alt="${user.username}" onerror="this.style.display='none'">` : 
+                    '<div class="default-avatar">👤</div>';
+                
+                item.innerHTML = `
+                    <div class="rank ${rankClass}">${index + 1}</div>
+                    <div class="user-photo">
+                        ${userPhoto}
+                    </div>
+                    <div class="user-info">
+                        <div class="username">${user.username}</div>
+                        <div class="score">${user.score} stars</div>
+                    </div>
+                    <div class="stars-display">${user.stars}</div>
+                `;
+                
+                leaderboardList.appendChild(item);
+            });
+        }
+
+        // Navigate back to survey
+        function goBack() {
+            window.location.href = 'index.html';
+        }
+
+        // Add event listener for back button
+        document.getElementById('goBackBtn').addEventListener('click', function() {
+            console.log('Back button clicked!'); // Debug log
+            goBack();
+        });
+
+        // Initialize the page
+        window.onload = function() {
+            fetchLeaderboardData();
+        };
+    </script>
+</body>
+</html>

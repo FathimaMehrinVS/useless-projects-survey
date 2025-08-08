@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productivity Survey - How Useless Are You?</title>
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57);
+        }
+
+        h1 {
+            color: #333;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .question-container {
+            display: none;
+        }
+
+        .question {
+            font-size: 1.4rem;
+            color: #333;
+            margin-bottom: 30px;
+            line-height: 1.4;
+            font-weight: bold;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            font-size: 1.1rem;
+            line-height: 1.3;
+        }
+
+        .option:hover {
+            background: #e3f2fd;
+            border-color: #2196f3;
+            transform: translateX(10px);
+        }
+
+        .option.selected {
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+            color: white;
+            border-color: #4ecdc4;
+        }
+
+        .stars {
+            font-size: 1.5rem;
+            margin-right: 10px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 5px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .results-container {
+            display: none;
+        }
+
+        .score {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #333;
+            margin: 20px 0;
+        }
+
+        .description {
+            font-size: 1.2rem;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 5px solid #4ecdc4;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(45deg, #6c757d, #495057);
+        }
+
+        .landing-container {
+            display: block;
+        }
+
+        .emoji {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        /* Registration Form Styles */
+        .registration-form {
+            margin-top: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+            font-size: 1.1rem;
+        }
+
+        .form-group input[type="text"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input[type="text"]:focus {
+            outline: none;
+            border-color: #4ecdc4;
+        }
+
+        .file-upload {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .file-upload input[type="file"] {
+            flex: 1;
+            padding: 10px;
+            border: 2px dashed #4ecdc4;
+            border-radius: 10px;
+            background: #f8f9fa;
+            cursor: pointer;
+        }
+
+        .upload-preview {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid #4ecdc4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8f9fa;
+        }
+
+        .upload-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .default-avatar {
+            font-size: 2rem;
+        }
+
+        /* Certificate Styles */
+        .certificate-container {
+            display: none;
+            margin-top: 30px;
+        }
+
+        .certificate {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .certificate::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #ffd700, #ffed4e, #ff6b6b, #4ecdc4);
+        }
+
+        .certificate-header {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .certificate-content {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .certificate-user {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .certificate-photo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 4px solid white;
+            overflow: hidden;
+        }
+
+        .certificate-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .certificate-photo .default-avatar {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            background: rgba(255,255,255,0.2);
+        }
+
+        .certificate-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .stat-item {
+            background: rgba(255,255,255,0.2);
+            padding: 15px 25px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .download-btn {
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            color: #333;
+            border: 2px solid #ffd700;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .download-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .download-btn:hover {
+            background: linear-gradient(45deg, #ffed4e, #ffd700);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.5);
+        }
+
+        .download-btn:hover::before {
+            left: 100%;
+        }
+
+        .download-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .download-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .error-message {
+            background: #ff6b6b;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            display: none;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .loading-spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #4ecdc4;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                margin: 10px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .question {
+                font-size: 1.2rem;
+            }
+            
+            .option {
+                font-size: 1rem;
+                padding: 15px;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            .certificate {
+                padding: 20px;
+            }
+            
+            .certificate-header {
+                font-size: 2rem;
+            }
+            
+            .certificate-content {
+                font-size: 1.1rem;
+            }
+            
+            .certificate-stats {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .stat-item {
+                padding: 10px 15px;
+            }
+            
+            .download-btn {
+                padding: 12px 20px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Landing Page -->
+        <div id="landing" class="landing-container">
+            <div class="emoji">🎯</div>
+            <h1>How Useless Are You?</h1>
+            <p class="subtitle">Take this hilarious productivity survey and discover your true lazy potential!</p>
+            
+            <!-- User Registration Form -->
+            <div class="registration-form">
+                <div class="form-group">
+                    <label for="username">Username *</label>
+                    <input type="text" id="username" placeholder="Enter your username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="profilePhoto">Profile Photo (Optional)</label>
+                    <div class="file-upload">
+                        <input type="file" id="profilePhoto" accept="image/*">
+                        <div class="upload-preview" id="uploadPreview">
+                            <div class="default-avatar">👤</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn" id="startSurveyBtn">Start Survey</button>
+            </div>
+        </div>
+
+        <!-- Survey Questions -->
+        <div id="survey" class="question-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress"></div>
+            </div>
+            <div class="question" id="questionText"></div>
+            <div class="options" id="options"></div>
+        </div>
+
+        <!-- Results Page -->
+        <div id="results" class="results-container">
+            <div class="emoji" id="resultEmoji">🏆</div>
+            <h1>Your Results Are In!</h1>
+            <div class="score" id="totalScore"></div>
+            <div class="description" id="resultDescription"></div>
+            
+            <!-- Error and Loading Messages -->
+            <div class="error-message" id="errorMessage"></div>
+            <div class="loading" id="loadingMessage">
+                <div class="loading-spinner"></div>
+                <p>Saving your results...</p>
+            </div>
+            
+            <!-- Certificate Container -->
+            <div class="certificate-container" id="certificateContainer">
+                <div class="certificate" id="certificate">
+                    <div class="certificate-header">🏆 Certificate of Uselessness 🏆</div>
+                    <div class="certificate-content">
+                        This certificate is hereby awarded to
+                    </div>
+                    
+                    <div class="certificate-user">
+                        <div class="certificate-photo" id="certificatePhoto">
+                            <div class="default-avatar">👤</div>
+                        </div>
+                        <div class="user-info">
+                            <div class="username" id="certificateUsername"></div>
+                            <div class="rank-info" id="certificateRank"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="certificate-content">
+                        For achieving <span id="certificateScore"></span> on the Uselessness Leaderboard
+                        <br>with a score of <span id="certificateStars"></span> stars!
+                    </div>
+                    
+                    <div class="certificate-stats">
+                        <div class="stat-item">
+                            <div class="stat-value" id="certificateRankNumber"></div>
+                            <div class="stat-label">Rank</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="certificateTotalStars"></div>
+                            <div class="stat-label">Stars</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="certificateTotalUsers"></div>
+                            <div class="stat-label">Total Users</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="download-btn" id="downloadCertificateBtn">
+                        📥 Download Certificate
+                    </button>
+                </div>
+            </div>
+            
+            <div class="button-group">
+                <button class="btn" id="showLeaderboardBtn">See Leaderboard</button>
+                <button class="btn btn-secondary" id="retakeSurveyBtn">Retake Survey</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK and html2canvas -->
+    <script type="module">
+        // Import Firebase configuration with error handling
+        let db, storage, collection, addDoc, getDocs, query, orderBy, limit, ref, uploadBytes, getDownloadURL;
+        let html2canvas;
+        
+        // Try to import Firebase modules
+        try {
+            const firebaseModule = await import('./firebase-config.js');
+            db = firebaseModule.db;
+            storage = firebaseModule.storage;
+            collection = firebaseModule.collection;
+            addDoc = firebaseModule.addDoc;
+            getDocs = firebaseModule.getDocs;
+            query = firebaseModule.query;
+            orderBy = firebaseModule.orderBy;
+            limit = firebaseModule.limit;
+            ref = firebaseModule.ref;
+            uploadBytes = firebaseModule.uploadBytes;
+            getDownloadURL = firebaseModule.getDownloadURL;
+            console.log('✅ Firebase modules loaded successfully');
+        } catch (error) {
+            console.warn('⚠️ Firebase modules failed to load, using fallback mode:', error);
+        }
+        
+        // Try to import html2canvas
+        try {
+            html2canvas = await import('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js');
+            console.log('✅ html2canvas loaded successfully');
+        } catch (error) {
+            console.warn('⚠️ html2canvas failed to load:', error);
+        }
+        
+        // Global variables
+        let currentUser = {
+            username: '',
+            photoURL: '',
+            photoFile: null
+        };
+        
+        // Survey questions with funny options
+        const questions = [
+            {
+                question: "How many dishes did you wash today?",
+                options: [
+                    { text: "All of them — Dishwashing ninja!", stars: 1 },
+                    { text: "Half of the pile — Trying, kind of", stars: 2 },
+                    { text: "One or two — Just to show you cared", stars: 3 },
+                    { text: "None, but I looked at them seriously", stars: 4 },
+                    { text: "Sink is a swimming pool, and I'm the lifeguard", stars: 5 }
+                ]
+            },
+            {
+                question: "How productive were you at work today?",
+                options: [
+                    { text: "Boss material — I'm running this place!", stars: 1 },
+                    { text: "Actually did some work — Shocking, I know", stars: 2 },
+                    { text: "Pretended to be busy — Master of deception", stars: 3 },
+                    { text: "Scrolled through memes — Research, right?", stars: 4 },
+                    { text: "Slept under my desk — Office camping champion", stars: 5 }
+                ]
+            },
+            {
+                question: "How many steps did you take today?",
+                options: [
+                    { text: "Marathon runner — 20,000+ steps!", stars: 1 },
+                    { text: "Decent walk — 10,000 steps achieved", stars: 2 },
+                    { text: "From bed to couch — 1,000 steps", stars: 3 },
+                    { text: "Bathroom trips only — 500 steps", stars: 4 },
+                    { text: "Remote control reach — 50 steps max", stars: 5 }
+                ]
+            },
+            {
+                question: "How clean is your room right now?",
+                options: [
+                    { text: "Hotel clean — Everything has a place!", stars: 1 },
+                    { text: "Presentable — Mom would approve", stars: 2 },
+                    { text: "Lived-in look — It's called character", stars: 3 },
+                    { text: "Clothing avalanche — Fashion disaster zone", stars: 4 },
+                    { text: "Archaeological dig site — Lost civilizations", stars: 5 }
+                ]
+            },
+            {
+                question: "How many books did you read this month?",
+                options: [
+                    { text: "Bookworm — 5+ books devoured!", stars: 1 },
+                    { text: "Reader — 2-3 books completed", stars: 2 },
+                    { text: "Started one — Page 1 is my favorite", stars: 3 },
+                    { text: "Bought books — They look nice on shelf", stars: 4 },
+                    { text: "What are books? — Netflix is my library", stars: 5 }
+                ]
+            },
+            {
+                question: "How often do you exercise?",
+                options: [
+                    { text: "Gym rat — Daily workouts!", stars: 1 },
+                    { text: "Regular — 3-4 times a week", stars: 2 },
+                    { text: "Sometimes — When I remember", stars: 3 },
+                    { text: "Walking to fridge counts, right?", stars: 4 },
+                    { text: "Exercise is a myth — Couch is life", stars: 5 }
+                ]
+            },
+            {
+                question: "How organized is your schedule?",
+                options: [
+                    { text: "Military precision — Every minute planned!", stars: 1 },
+                    { text: "Pretty organized — I know what's up", stars: 2 },
+                    { text: "Somewhat planned — Wing it mostly", stars: 3 },
+                    { text: "What's a schedule? — Living spontaneously", stars: 4 },
+                    { text: "Time is an illusion — Chaos is my plan", stars: 5 }
+                ]
+            },
+            {
+                question: "How many new skills did you learn this year?",
+                options: [
+                    { text: "Skill collector — 5+ new talents!", stars: 1 },
+                    { text: "Learner — 2-3 new things", stars: 2 },
+                    { text: "One skill — Baby steps count", stars: 3 },
+                    { text: "Started learning — Got distracted", stars: 4 },
+                    { text: "Skills are overrated — Netflix is skill enough", stars: 5 }
+                ]
+            },
+            {
+                question: "How often do you cook meals?",
+                options: [
+                    { text: "Master chef — Cooking daily!", stars: 1 },
+                    { text: "Regular cook — 4-5 times a week", stars: 2 },
+                    { text: "Sometimes cook — When motivated", stars: 3 },
+                    { text: "Microwave master — That's cooking, right?", stars: 4 },
+                    { text: "Delivery is my kitchen — Uber Eats hero", stars: 5 }
+                ]
+            },
+            {
+                question: "How much time do you spend on social media?",
+                options: [
+                    { text: "Minimal — 30 minutes max", stars: 1 },
+                    { text: "Moderate — 1-2 hours", stars: 2 },
+                    { text: "Regular user — 3-4 hours", stars: 3 },
+                    { text: "Heavy user — 5-6 hours", stars: 4 },
+                    { text: "Social media is life — 8+ hours daily", stars: 5 }
+                ]
+            },
+            {
+                question: "How often do you make your bed?",
+                options: [
+                    { text: "Every morning — Hotel standards!", stars: 1 },
+                    { text: "Most days — Usually remember", stars: 2 },
+                    { text: "Sometimes — When I feel fancy", stars: 3 },
+                    { text: "Rarely — Bed is for sleeping", stars: 4 },
+                    { text: "Never — Making beds is a conspiracy", stars: 5 }
+                ]
+            },
+            {
+                question: "How many languages do you speak?",
+                options: [
+                    { text: "Polyglot — 3+ languages!", stars: 1 },
+                    { text: "Bilingual — 2 languages", stars: 2 },
+                    { text: "One language — English is enough", stars: 3 },
+                    { text: "Learning one — Duolingo streak: 2 days", stars: 4 },
+                    { text: "What are languages? — Emoji is universal", stars: 5 }
+                ]
+            },
+            {
+                question: "How often do you save money?",
+                options: [
+                    { text: "Savings guru — 20%+ of income!", stars: 1 },
+                    { text: "Regular saver — 10% monthly", stars: 2 },
+                    { text: "Sometimes save — When I remember", stars: 3 },
+                    { text: "What's saving? — Money burns holes", stars: 4 },
+                    { text: "Savings? — I'm in debt to my future self", stars: 5 }
+                ]
+            },
+            {
+                question: "How often do you call your family?",
+                options: [
+                    { text: "Family first — Daily calls!", stars: 1 },
+                    { text: "Regular contact — Weekly calls", stars: 2 },
+                    { text: "Sometimes — When they text first", stars: 3 },
+                    { text: "Rarely — They know I'm alive", stars: 4 },
+                    { text: "Who's family? — I'm a mystery to them", stars: 5 }
+                ]
+            },
+            {
+                question: "How many goals did you achieve this year?",
+                options: [
+                    { text: "Goal crusher — All targets hit!", stars: 1 },
+                    { text: "Achiever — Most goals completed", stars: 2 },
+                    { text: "Some goals — Baby steps count", stars: 3 },
+                    { text: "Started goals — Got distracted", stars: 4 },
+                    { text: "Goals are overrated — Living in the moment", stars: 5 }
+                ]
+            }
+        ];
+
+        let currentQuestion = 0;
+        let userAnswers = [];
+
+        // File upload preview
+        document.getElementById('profilePhoto').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                currentUser.photoFile = file;
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById('uploadPreview');
+                    preview.innerHTML = `<img src="${e.target.result}" alt="Profile photo">`;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Add event listeners for all buttons
+        document.getElementById('startSurveyBtn').addEventListener('click', function() {
+            console.log('Start Survey button clicked!'); // Debug log
+            validateAndStartSurvey();
+        });
+
+        // Add event listeners after DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM loaded, setting up event listeners...');
+            
+            // Download certificate button
+            const downloadBtn = document.getElementById('downloadCertificateBtn');
+            if (downloadBtn) {
+                downloadBtn.addEventListener('click', function() {
+                    console.log('Download Certificate button clicked!'); // Debug log
+                    downloadCertificate();
+                });
+                console.log('✅ Download button event listener added');
+            } else {
+                console.warn('❌ Download button not found');
+            }
+
+            // Show leaderboard button
+            const leaderboardBtn = document.getElementById('showLeaderboardBtn');
+            if (leaderboardBtn) {
+                leaderboardBtn.addEventListener('click', function() {
+                    console.log('Show Leaderboard button clicked!'); // Debug log
+                    showLeaderboard();
+                });
+                console.log('✅ Leaderboard button event listener added');
+            } else {
+                console.warn('❌ Leaderboard button not found');
+            }
+
+            // Retake survey button
+            const retakeBtn = document.getElementById('retakeSurveyBtn');
+            if (retakeBtn) {
+                retakeBtn.addEventListener('click', function() {
+                    console.log('Retake Survey button clicked!'); // Debug log
+                    retakeSurvey();
+                });
+                console.log('✅ Retake button event listener added');
+            } else {
+                console.warn('❌ Retake button not found');
+            }
+        });
+
+        // Validate and start survey
+        function validateAndStartSurvey() {
+            const username = document.getElementById('username').value.trim();
+            
+            if (!username) {
+                showError('Please enter a username to continue.');
+                return;
+            }
+            
+            currentUser.username = username;
+            startSurvey();
+        }
+
+        // Show error message
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+            setTimeout(() => {
+                errorDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        // Show success message
+        function showSuccess(message) {
+            // Create success message element if it doesn't exist
+            let successDiv = document.getElementById('successMessage');
+            if (!successDiv) {
+                successDiv = document.createElement('div');
+                successDiv.id = 'successMessage';
+                successDiv.className = 'success-message';
+                successDiv.style.cssText = `
+                    background: #4CAF50;
+                    color: white;
+                    padding: 15px;
+                    border-radius: 10px;
+                    margin: 20px 0;
+                    display: none;
+                    text-align: center;
+                    font-weight: bold;
+                `;
+                document.querySelector('.container').appendChild(successDiv);
+            }
+            
+            successDiv.textContent = message;
+            successDiv.style.display = 'block';
+            setTimeout(() => {
+                successDiv.style.display = 'none';
+            }, 3000);
+        }
+
+        // Show loading
+        function showLoading() {
+            document.getElementById('loadingMessage').style.display = 'block';
+        }
+
+        // Hide loading
+        function hideLoading() {
+            document.getElementById('loadingMessage').style.display = 'none';
+        }
+
+        // Initialize the survey
+        function startSurvey() {
+            document.getElementById('landing').style.display = 'none';
+            document.getElementById('survey').style.display = 'block';
+            showQuestion();
+        }
+
+        // Display current question
+        function showQuestion() {
+            const question = questions[currentQuestion];
+            document.getElementById('questionText').textContent = question.question;
+            
+            const optionsContainer = document.getElementById('options');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.innerHTML = `<span class="stars">${'⭐'.repeat(option.stars)}</span>${option.text}`;
+                optionDiv.onclick = () => selectOption(index);
+                optionsContainer.appendChild(optionDiv);
+            });
+            
+            updateProgress();
+        }
+
+        // Handle option selection
+        function selectOption(optionIndex) {
+            // Remove previous selections
+            document.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+            
+            // Select current option
+            event.target.closest('.option').classList.add('selected');
+            
+            // Store answer
+            userAnswers[currentQuestion] = questions[currentQuestion].options[optionIndex].stars;
+            
+            // Move to next question after a short delay
+            setTimeout(() => {
+                currentQuestion++;
+                if (currentQuestion < questions.length) {
+                    showQuestion();
+                } else {
+                    showResults();
+                }
+            }, 500);
+        }
+
+        // Update progress bar
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progress').style.width = progress + '%';
+        }
+
+        // Calculate and display results
+        async function showResults() {
+            const totalScore = userAnswers.reduce((sum, answer) => sum + answer, 0);
+            
+            document.getElementById('survey').style.display = 'none';
+            document.getElementById('results').style.display = 'block';
+            
+            document.getElementById('totalScore').textContent = `${totalScore} Stars`;
+            
+            let description = '';
+            let emoji = '';
+            
+            if (totalScore >= 15 && totalScore <= 25) {
+                description = "The Hardworking Hustler - You actually get stuff done — your productivity level makes the rest of us look like sloths. Keep flexing that work muscle, champ!";
+                emoji = "💪";
+            } else if (totalScore >= 26 && totalScore <= 45) {
+                description = "The Slightly Functional Human - You do enough to keep people off your back. Not bad, not great — somewhere comfortably in \"trying\" mode. Could be worse, right?";
+                emoji = "😐";
+            } else if (totalScore >= 46 && totalScore <= 65) {
+                description = "The Professional 'Maybe Tomorrow' - Your motto is \"I'll do it later.\" Tasks fear you; procrastination is your best friend. You float through the day like a casual breeze.";
+                emoji = "😴";
+            } else if (totalScore >= 66 && totalScore <= 75) {
+                description = "The Certified Couch Potato - If there was an Olympic event for chilling, you'd have the gold medal. Productivity? Nah. You've mastered the art of couch surfing like a pro.";
+                emoji = "🛋️";
+            } else if (totalScore >= 76 && totalScore <= 85) {
+                description = "The King/Queen of Doing Nothing - You make laziness look like an art form. NASA wants to study your energy conservation techniques. Teach us your ways, oh mighty sloth!";
+                emoji = "🦥";
+            }
+            
+            document.getElementById('resultDescription').textContent = description;
+            document.getElementById('resultEmoji').textContent = emoji;
+            
+            // Save results to Firebase
+            await saveResultsToFirebase(totalScore);
+        }
+
+        // Save results to Firebase
+        async function saveResultsToFirebase(totalScore) {
+            try {
+                showLoading();
+                
+                let photoURL = '';
+                
+                // Check if Firebase is available
+                if (!db || !storage) {
+                    console.log('Firebase not available, using local mode');
+                    hideLoading();
+                    await generateCertificate(totalScore);
+                    return;
+                }
+                
+                // Upload photo if provided
+                if (currentUser.photoFile) {
+                    const photoRef = ref(storage, `profile-photos/${Date.now()}_${currentUser.username}`);
+                    const snapshot = await uploadBytes(photoRef, currentUser.photoFile);
+                    photoURL = await getDownloadURL(snapshot.ref);
+                }
+                
+                // Save user data to Firestore
+                const userData = {
+                    username: currentUser.username,
+                    totalStars: totalScore,
+                    photoURL: photoURL,
+                    timestamp: new Date()
+                };
+                
+                await addDoc(collection(db, 'users'), userData);
+                
+                // Update current user with photo URL
+                currentUser.photoURL = photoURL;
+                
+                hideLoading();
+                
+                // Generate and display certificate
+                await generateCertificate(totalScore);
+                
+            } catch (error) {
+                hideLoading();
+                console.error('Error saving results:', error);
+                showError('Failed to save results. Using local mode.');
+                // Continue with local mode
+                await generateCertificate(totalScore);
+            }
+        }
+
+        // Generate certificate
+        async function generateCertificate(totalScore) {
+            try {
+                let userRank = 1;
+                let totalUsers = 1;
+                
+                // Check if Firebase is available
+                if (db && collection && query && orderBy && getDocs) {
+                    try {
+                        // Get user rank and total users
+                        const usersQuery = query(collection(db, 'users'), orderBy('totalStars', 'desc'));
+                        const usersSnapshot = await getDocs(usersQuery);
+                        const allUsers = usersSnapshot.docs.map(doc => doc.data());
+                        
+                        // Find current user's rank
+                        userRank = allUsers.findIndex(user => 
+                            user.username === currentUser.username && user.totalStars === totalScore
+                        ) + 1;
+                        
+                        totalUsers = allUsers.length;
+                    } catch (error) {
+                        console.warn('Firebase query failed, using default values:', error);
+                    }
+                }
+                
+                // Update certificate content
+                document.getElementById('certificateUsername').textContent = currentUser.username;
+                document.getElementById('certificateScore').textContent = `rank #${userRank}`;
+                document.getElementById('certificateStars').textContent = totalScore;
+                document.getElementById('certificateRankNumber').textContent = userRank;
+                document.getElementById('certificateTotalStars').textContent = totalScore;
+                document.getElementById('certificateTotalUsers').textContent = totalUsers;
+                
+                // Update certificate photo
+                const certificatePhoto = document.getElementById('certificatePhoto');
+                if (currentUser.photoURL) {
+                    certificatePhoto.innerHTML = `<img src="${currentUser.photoURL}" alt="Profile photo">`;
+                } else {
+                    certificatePhoto.innerHTML = '<div class="default-avatar">👤</div>';
+                }
+                
+                // Show certificate
+                document.getElementById('certificateContainer').style.display = 'block';
+                
+            } catch (error) {
+                console.error('Error generating certificate:', error);
+                showError('Failed to generate certificate. Please try again.');
+            }
+        }
+
+        // Open certificate generator
+        function downloadCertificate() {
+            console.log('Opening certificate generator...');
+            
+            try {
+                // Get photo data from the preview if available
+                let photoData = currentUser.photoURL;
+                const previewImg = document.querySelector('#uploadPreview img');
+                if (previewImg && previewImg.src) {
+                    photoData = previewImg.src;
+                }
+                
+                // Prepare data to pass to certificate generator
+                const certificateData = {
+                    username: currentUser.username,
+                    photoURL: photoData,
+                    totalStars: userAnswers.reduce((sum, answer) => sum + answer, 0),
+                    rank: document.getElementById('certificateRankNumber')?.textContent || '1',
+                    totalUsers: document.getElementById('certificateTotalUsers')?.textContent || '1'
+                };
+                
+                // Store data in localStorage for the certificate generator to use
+                localStorage.setItem('surveyData', JSON.stringify(certificateData));
+                
+                // Redirect to certificate generator in same window
+                window.location.href = 'certificate-generator.html';
+                
+                showSuccess('Redirecting to certificate generator...');
+                
+            } catch (error) {
+                console.error('Error opening certificate generator:', error);
+                showError('Failed to open certificate generator. Please try again.');
+            }
+        }
+
+        // Navigate to leaderboard
+        function showLeaderboard() {
+            console.log('Navigating to leaderboard...');
+            try {
+                window.location.href = 'leaderboard.html';
+            } catch (error) {
+                console.error('Error navigating to leaderboard:', error);
+                // Fallback: open in new tab
+                window.open('leaderboard.html', '_blank');
+            }
+        }
+
+        // Restart survey
+        function retakeSurvey() {
+            console.log('Retaking survey...');
+            
+            // Reset all variables
+            currentQuestion = 0;
+            userAnswers = [];
+            currentUser = {
+                username: '',
+                photoURL: '',
+                photoFile: null
+            };
+            
+            // Reset form fields
+            const usernameInput = document.getElementById('username');
+            const photoInput = document.getElementById('profilePhoto');
+            const uploadPreview = document.getElementById('uploadPreview');
+            
+            if (usernameInput) usernameInput.value = '';
+            if (photoInput) photoInput.value = '';
+            if (uploadPreview) uploadPreview.innerHTML = '<div class="default-avatar">👤</div>';
+            
+            // Hide all containers and show landing
+            const results = document.getElementById('results');
+            const survey = document.getElementById('survey');
+            const landing = document.getElementById('landing');
+            
+            if (results) results.style.display = 'none';
+            if (survey) survey.style.display = 'none';
+            if (landing) landing.style.display = 'block';
+            
+            // Clear any error/success messages
+            const errorMsg = document.getElementById('errorMessage');
+            const successMsg = document.getElementById('successMessage');
+            if (errorMsg) errorMsg.style.display = 'none';
+            if (successMsg) successMsg.style.display = 'none';
+            
+            console.log('Survey reset successfully');
+        }
+    </script>
+</body>
+</html>
